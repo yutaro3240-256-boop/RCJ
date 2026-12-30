@@ -16,14 +16,14 @@ void setReports();
 double D_zure=0;
 void setup() {
   myrobot.begin();
-  hlscl.SyncWriteSpe(ID, 2, Speed, ACC, Torque);
+  //hlscl.SyncWriteSpe(ID, 2, Speed, ACC, Torque);
   delay(1000);
   myrobot.ToFSelect(ToFfront);
   //myrobot.LEDstate(0,HIGH);
   digitalWrite(PhotoLED, HIGH);
   setReports();
   S9706.setcompareRange_ratio(100);
-  S9706.startall();
+  //S9706.startall();
   pixels.clear();
   for(int k=0; k<=3; k++){
       pixels.setPixelColor(k, pixels.Color(255, 255, 5));
@@ -55,7 +55,28 @@ void loop() {
     MySerial2.println(rgb.b);
     S9706.startall();
   }*/
+  MySerial2.println(5);
+  myrobot.LEDstate(forLib::D,forLib::ON);
+  delay(1000);
+  myrobot.LEDstate(forLib::D,forLib::OFF);
+  delay(1000);
+   //for(int i = 0; i < 8; i++) {
+   // myrobot.ToFSelect(i);
+    
+    myrobot.LEDstate(forLib::A,forLib::ON);
+    //uint a = MyToF.read();
+    // Read one byte from the ToF sensor at address TofADR
+    //MySerial2.print(a);
+    //if (MyToF.timeoutOccurred()) { MySerial2.print(" TIMEOUT"); }
+    //if (a > 800) {
+      //digitalWrite(PD13, HIGH);
+    //} else {
+      //digitalWrite(PD13, LOW);
+    //}
+    //MySerial2.println();
+  //}
 
+/*
   double p = myrobot.Photoformula();
   double d = p-D_zure;
   s16 TempS[2];
@@ -64,6 +85,8 @@ void loop() {
   TempS[1] = s16(err - velocity);
   hlscl.SyncWriteSpe(ID, 2, TempS, ACC, Torque);
   D_zure = p;
+
+
 
   if(analogRead(Photo[0])>600||analogRead(Photo[1])>600||analogRead(Photo[18])>600||analogRead(Photo[19])>600){
     myrobot.stop();
@@ -207,7 +230,7 @@ void loop() {
       myrobot.turn(30,2500);
     }
     myrobot.LEDstate(forLib::B,forLib::OFF);
-  }
+  }*/
   
   //delay(1000);
   
