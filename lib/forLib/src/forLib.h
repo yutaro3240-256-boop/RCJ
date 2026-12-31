@@ -52,7 +52,7 @@ class forLib {
       OFF=16
     };
     void begin();
-    void LEDstate(forLib::_LED pin, _STATE state);
+    void LEDstate(forLib::_LED pin, forLib::_STATE state);
     void ToFSelect(uint8_t _pin);
     void turn(s16 _speed,long t);
     void stop();
