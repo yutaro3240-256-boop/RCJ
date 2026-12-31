@@ -69,6 +69,7 @@ void forLib::LEDstate(forLib::_LED pin, forLib::_STATE state){
 
 void forLib::ToFSelect(uint8_t _pin){
   ToFsmux.select(_pin);
+  return;
 }
 
 void forLib::turn(s16 _speed, long t){
