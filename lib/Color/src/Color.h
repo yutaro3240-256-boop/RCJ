@@ -3,7 +3,7 @@
 #include <Arduino.h>
 
 #ifndef maxsensors
-#define maxsensors 4
+#define maxsensors 2
 #endif
 
 enum class State{

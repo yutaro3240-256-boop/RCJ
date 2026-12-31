@@ -9,6 +9,8 @@ HardwareSerial MySerial2(PG0, PG1);
 TwoWire ToF_Wire(MULTI_SDA, MULTI_SCA);
 TwoWire IMU_Wire(PC10,PC11);
 BNO08x myIMU;
+TCA9548A ToFsmux;
+TCA9548A LEDsmux;
 byte ID[2] = { 1, 2 };
 s16 Speed[2]={0,0};
 byte ACC[2] = { 0, 0 };
@@ -26,6 +28,7 @@ void forLib::begin(){
   ToF_Wire.setClock(400000);
   IMU_Wire.begin();
   IMU_Wire.setClock(100000);
+  ToFsmux.setbus(&ToF_Wire);
   
   hlscl.WheelMode(1);  //サーボID1を定速モードに切り替える
   hlscl.WheelMode(2);  //サーボID2を定速モードに切り替える
@@ -65,11 +68,7 @@ void forLib::LEDstate(forLib::_LED pin, forLib::_STATE state){
 }
 
 void forLib::ToFSelect(uint8_t _pin){
-  if (_pin > 7) return;
-  ToF_Wire.beginTransmission(TCAADDR);
-  ToF_Wire.write(1 << _pin);
-  ToF_Wire.endTransmission();  // Fixed typo
-  return;
+  ToFsmux.select(_pin);
 }
 
 void forLib::turn(s16 _speed, long t){

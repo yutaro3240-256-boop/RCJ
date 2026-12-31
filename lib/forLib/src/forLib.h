@@ -6,6 +6,7 @@
 #include <HLSCL.h>
 #include <SparkFun_BNO08x_Arduino_Library.h>
 #include <Color.h>
+#include <TCA9548A.h>
 
 #define G_BOOT PC6 
 #define G_RST  PC7 
@@ -16,7 +17,6 @@
 #define TG  50 
 #define PhotoLED PB12 
 #define Lo 0
-#define TCAADDR 0x70
 #define BNO08X_ADDR 0x4A
 
 static constexpr int Photo[21] = { PF12, PF11, PB1, PB0, PC5, PC4, PA7, PA6, PA5, PA4, PA3, PA2, PA1, PA0, PC1, PC0, PF10, PF9, PF8, PF7, PE9 };//フォトリフレクタ
@@ -37,7 +37,8 @@ extern HardwareSerial MySerial2;
 extern TwoWire ToF_Wire;
 extern TwoWire Wire3;
 extern BNO08x myIMU;
-
+extern TCA9548A ToFsmux;
+extern TCA9548A LEDsmux;
 
 class forLib {
   public:
